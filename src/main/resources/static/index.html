@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Smart Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="sidebar glass">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>Nexus</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="active"><a href="#" data-target="dashboard-section">Dashboard</a></li>
+                <li><a href="#" data-target="rooms-section">Rooms</a></li>
+                <li><a href="#" data-target="routines-section">Routines</a></li>
+                <li><a href="#" data-target="security-section">Security</a></li>
+                <li><a href="#" data-target="settings-section">Settings</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">A</div>
+                <div class="user-info">
+                    <span class="name">Admin User</span>
+                    <span class="status">● At Home</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1 id="page-title">Good Evening, Admin</h1>
+                    <p class="subtitle" id="page-subtitle">All systems are running normally</p>
+                </div>
+                <div class="weather-widget glass">
+                    <div class="temp">22°C</div>
+                    <div class="condition">Clear Night</div>
+                </div>
+            </header>
+
+            <div id="content-container">
+                <div id="dashboard-section" class="content-section active">
+                    <div class="room-filters">
+                        <button class="filter-btn active">All Devices</button>
+                        <button class="filter-btn">Living Room</button>
+                        <button class="filter-btn">Bedroom</button>
+                        <button class="filter-btn">Kitchen</button>
+                    </div>
+
+                    <section class="device-grid">
+                        <div class="device-card glass">
+                            <div class="device-header">
+                                <div class="device-icon" style="background: rgba(251, 191, 36, 0.2);">💡</div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked id="lightSwitch">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="device-info">
+                                <h3>Main Lights</h3>
+                                <p>Living Room</p>
+                            </div>
+                            <div class="device-status active" id="lightStatus">ON</div>
+                        </div>
+
+                        <div class="device-card glass">
+                            <div class="device-header">
+                                <div class="device-icon" style="background: rgba(59, 130, 246, 0.2);">🌡️</div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="device-info">
+                                <h3>Thermostat</h3>
+                                <p>Entire House</p>
+                            </div>
+                            <div class="device-status active">21.5°C</div>
+                        </div>
+
+                        <div class="device-card glass">
+                            <div class="device-header">
+                                <div class="device-icon" style="background: rgba(16, 185, 129, 0.2);">🔒</div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked id="lockSwitch">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="device-info">
+                                <h3>Front Door</h3>
+                                <p>Security System</p>
+                            </div>
+                            <div class="device-status active lock-status" id="lockStatusText">LOCKED</div>
+                        </div>
+
+                        <div class="device-card glass">
+                            <div class="device-header">
+                                <div class="device-icon" style="background: rgba(139, 92, 246, 0.2);">📶</div>
+                                <div class="status-dot green"></div>
+                            </div>
+                            <div class="device-info">
+                                <h3>Router Network</h3>
+                                <p>System Status</p>
+                            </div>
+                            <div class="device-status">980 Mbps / Online</div>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="rooms-section" class="content-section" style="display: none;">
+                    <div class="empty-state glass">
+                        <div class="empty-icon">🏠</div>
+                        <h2>No Rooms Added Yet</h2>
+                        <p>Organize your devices by adding them to specific rooms like "Living Room" or "Kitchen".</p>
+                        <button class="action-btn">+ Add a Room</button>
+                    </div>
+                </div>
+
+                <div id="routines-section" class="content-section" style="display: none;">
+                    <div class="empty-state glass">
+                        <div class="empty-icon">⚙️</div>
+                        <h2>Smart Routines</h2>
+                        <p>Automate your home based on time, weather, or device triggers.</p>
+                        <button class="action-btn">+ Create Routine</button>
+                    </div>
+                </div>
+
+                <div id="security-section" class="content-section" style="display: none;">
+                    <div class="empty-state glass">
+                        <div class="empty-icon">🛡️</div>
+                        <h2>Security Center</h2>
+                        <p>View camera feeds, manage your home alarm system, and review access logs.</p>
+                        <button class="action-btn">View Cameras</button>
+                    </div>
+                </div>
+
+                <div id="settings-section" class="content-section" style="display: none;">
+                    <div class="empty-state glass">
+                        <div class="empty-icon">👤</div>
+                        <h2>Account Settings</h2>
+                        <p>Manage your profile, system preferences, and connected third-party services.</p>
+                        <button class="action-btn">Edit Profile</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
